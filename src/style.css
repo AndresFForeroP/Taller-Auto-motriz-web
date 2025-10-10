@@ -1,1 +1,8 @@
 @import "tailwindcss";
+@theme {
+    --color-pink: #eaddff;
+    --color-barranav: #6750A4;
+    --color-text: #4A4459;
+    --color-buttonsbg: #625B71;
+    --color-buttonsborderhover: #6750A4;
+}
