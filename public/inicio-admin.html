@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MotorTrack - Panel de Administración</title>
+  <link href="../src/style.css" rel="stylesheet">
+</head>
+<body class="bg-pink min-h-screen flex flex-col items-center p-6">
+    <div class="w-full">
+        <div class="flex flex-wrap  gap-3">
+            <button data-tab="usuarios" class="tab-btn px-6 py-2 rounded-t-full font-semibold bg-white text-text hover:bg-buttonsborderhover hover:text-white transition">
+                Gestión de usuarios
+            </button>
+            <button data-tab="taller" class="tab-btn px-6 py-2 rounded-t-full font-semibold bg-buttonsbg text-white hover:bg-buttonsborderhover hover:text-white transition">
+                Gestión de taller
+            </button>
+            <button data-tab="repuestos" class="tab-btn px-6 py-2 rounded-t-full font-semibold bg-buttonsbg text-white hover:bg-buttonsborderhover hover:text-white transition">
+                Administración de repuestos
+            </button>
+        </div>
+        <section id="usuarios" class="tab-content block w-full h-160 bg-white p-6 rounded-2xl rounded-tl-none shadow-md">
+            <h2 class="text-xl font-bold mb-4 text-barranav">Gestión de usuarios</h2>
+            <div class="flex items-center bg-white rounded-full shadow-md overflow-hidden w-full">
+                <input type="text" placeholder="Buscar usuario..." class="font-semibold px-4 py-2 text-gray-700 w-full focus:outline-none"/>
+                <button class="bg-gray-400 text-text font-semibold rounded-full px-4 py-2 hover:bg-buttonsborderhover transition">
+                    Buscar
+                </button>
+            </div>
+            <p class="text-text">Aquí puedes ver, editar o eliminar usuarios registrados.</p>
+        </section>
+        <section id="taller" class="tab-content hidden w-full h-160 bg-white p-6 rounded-2xl rounded-tl-none shadow-md">
+            <h2 class="text-xl font-bold mb-4 text-barranav">Gestión de taller</h2>
+            <p class="text-text">Aquí gestionas órdenes de servicio, vehículos y estado de trabajo.</p>
+        </section>
+        <section id="repuestos" class="tab-content hidden w-full h-160 bg-white p-6 rounded-2xl rounded-tl-none shadow-md">
+            <h2 class="text-xl font-bold mb-4 text-barranav">Administración de repuestos</h2>
+            <p class="text-text">Aquí se administran inventarios, precios y reposiciones.</p>
+        </section>
+    </div>
+    <script>
+        const tabs = document.querySelectorAll('.tab-btn');
+        const contents = document.querySelectorAll('.tab-content');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => {
+                t.classList.remove('bg-white', 'text-text');
+                t.classList.add('bg-buttonsbg', 'text-white');
+                });
+                contents.forEach(c => c.classList.add('hidden'));
+                tab.classList.remove('bg-buttonsbg', 'text-white');
+                tab.classList.add('bg-white', 'text-text');
+                const contentId = tab.dataset.tab;
+                document.getElementById(contentId).classList.remove('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
