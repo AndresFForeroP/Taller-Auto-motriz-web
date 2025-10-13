@@ -23,3 +23,5 @@ Módulo: Inicializacion Proyecto
         --##HU09## : Cambio en la tipografía final para la pagina.
 
         --##HU10## : Se agrego componente de la barra, se agregaron las funciones Json
+
+        --##HU11## : Se agrego el apartado de gestion de mecanico, donde se pondrá los estados del cliente y del vehiculo.
