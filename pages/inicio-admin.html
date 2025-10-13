@@ -32,18 +32,127 @@
                     Nuevo
                 </button>
             </div>
-            <!-- usuarios -->
-            <personas></personas>
+            <personas>
+                 <!-- <span class="font-bold text-text">${persona.nombre}</span>
+                <span class="text-sm text-gray-600">${persona.rol}</span>
+                <button class="bg-gray-400 text-text font-semibold rounded-lg px-4 py-2 hover:bg-buttonsborderhover transition">Editar</button> -->
+            </personas>
         </section>
         <section id="taller" class="tab-content hidden w-full h-160 bg-white p-6 rounded-2xl rounded-tl-none shadow-md">
             <h2 class="text-xl font-bold mb-4 text-barranav">Gestión de taller</h2>
             <div class="grid grid-cols-2 gap-4">
-                <div class="h-full p-4 rounded-lg">aaa</div>
-                <div class="bg-gray-400 h-full p-4 rounded-lg">
+                <div class="grid bg-gray-400 h-138 p-4 rounded-lg">
                     <h1 class="font-bold">Generar Orden:</h1>
-                    <div class="flex gap-4 items-center w-full">
-                        <h2 class="text-text">Cliente:</h2>
-                        <input type="text" placeholder="Buscar cliente.." class="bg-white rounded-full w-full font-semibold px-4 py-2 text-gray-700 focus:outline-none"/>
+                    <div class="grid gap-15 top-full h-full">
+                        <div class="flex gap-4 items-center w-full relative">
+                            <h2 class="text-text">Cliente:</h2>
+                            <input id="searchInput" type="text" placeholder="Escribe el nombre del cliente..." class="w-full py-2 px-4 bg-white rounded-full focus:outline-none focus:ring-2 focus:ring-[#6750A4]">
+                            <ul id="resultsList" class="absolute top-full left-0 right-0 bg-white border border-gray-300 rounded-lg mt-1 hidden max-h-40 overflow-y-auto shadow-lg z-50">
+                            </ul>
+                            <div id="selectedClient" class="text-center text-[#4A4459] font-semibold"></div>
+                        </div>
+                        <div class="flex gap-4 items-center w-full relative">
+                            <h2 class="text-text">Vehiculo:</h2>
+                            <input id="vehiculoInput" type="text" placeholder="Escribe la placa del vehiculo..." class="w-full py-2 px-4 bg-white rounded-full focus:outline-none focus:ring-2 focus:ring-[#6750A4]">
+                            <ul id="resultsList" class="absolute top-full left-0 right-0 bg-white border border-gray-300 rounded-lg mt-1 hidden max-h-40 overflow-y-auto shadow-lg z-50">
+                            </ul>
+                            <div id="selectedClient" class="text-center text-[#4A4459] font-semibold"></div>
+                        </div>
+                        <div class="flex gap-4 items-center w-full relative">
+                            <div class="flex gap-4 items-center w-full relative">
+                                <h2 class="text-text">Tipo de orden:</h2>
+                                <input id="searchInput" type="text" placeholder="Escribe el nombre del cliente..." class="w-full py-2 px-4 bg-white rounded-full focus:outline-none focus:ring-2 focus:ring-[#6750A4]">
+                                <ul id="resultsList" class="absolute top-full left-0 right-0 bg-white border border-gray-300 rounded-lg mt-1 hidden max-h-40 overflow-y-auto shadow-lg z-50">
+                                </ul>
+                                <div id="selectedClient" class="text-center text-[#4A4459] font-semibold"></div>
+                            </div>
+                            <div class="flex gap-4 items-center w-full relative">
+                                <h2 class="text-text">Estado de Orden:</h2>
+                                <input id="searchInput" type="text" placeholder="Escribe el nombre del cliente..." class="w-full py-2 px-4 bg-white rounded-full focus:outline-none focus:ring-2 focus:ring-[#6750A4]">
+                                <ul id="resultsList" class="absolute top-full left-0 right-0 bg-white border border-gray-300 rounded-lg mt-1 hidden max-h-40 overflow-y-auto shadow-lg z-50">
+                                </ul>
+                                <div id="selectedClient" class="text-center text-[#4A4459] font-semibold"></div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-center w-full relative">
+                            <div class="flex gap-4 items-center w-full relative">
+                                <h2 class="text-text">Fecha estimada:</h2>
+                                <input id="searchInput" type="text" placeholder="Escribe el nombre del cliente..." class="w-full py-2 px-4 bg-white rounded-full focus:outline-none focus:ring-2 focus:ring-[#6750A4]">
+                                <ul id="resultsList" class="absolute top-full left-0 right-0 bg-white border border-gray-300 rounded-lg mt-1 hidden max-h-40 overflow-y-auto shadow-lg z-50">
+                                </ul>
+                                <div id="selectedClient" class="text-center text-[#4A4459] font-semibold"></div>
+                            </div>
+                            <div class="flex gap-4 items-center w-full relative">
+                                <h2 class="text-text">Monto estimado:</h2>
+                                <input id="searchInput" type="text" placeholder="Escribe el nombre del cliente..." class="w-full py-2 px-4 bg-white rounded-full focus:outline-none focus:ring-2 focus:ring-[#6750A4]">
+                                <ul id="resultsList" class="absolute top-full left-0 right-0 bg-white border border-gray-300 rounded-lg mt-1 hidden max-h-40 overflow-y-auto shadow-lg z-50">
+                                </ul>
+                                <div id="selectedClient" class="text-center text-[#4A4459] font-semibold"></div>
+                            </div>
+                        </div>
+                        <div class="gap-4 items-center w-full h-20 relative">
+                            <h2 class="text-text">Observaciones:</h2>
+                            <textarea id="observacionesInput" placeholder="Escribe las observaciones del vehículo..." class="w-full py-2 px-4 bg-white rounded-2xl resize-none focus:outline-none focus:ring-2 focus:ring-[#6750A4]"></textarea>
+                            </ul>
+                            <div id="selectedClient" class="text-center text-[#4A4459] font-semibold"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid bg-gray-400 h-138 p-4 rounded-lg">
+                    <h1 class="font-bold">Generar Orden:</h1>
+                    <div class="grid gap-15 top-full h-full">
+                        <div class="flex gap-4 items-center w-full relative">
+                            <h2 class="text-text">Cliente:</h2>
+                            <input id="searchInput" type="text" placeholder="Escribe el nombre del cliente..." class="w-full py-2 px-4 bg-white rounded-full focus:outline-none focus:ring-2 focus:ring-[#6750A4]">
+                            <ul id="resultsList" class="absolute top-full left-0 right-0 bg-white border border-gray-300 rounded-lg mt-1 hidden max-h-40 overflow-y-auto shadow-lg z-50">
+                            </ul>
+                            <div id="selectedClient" class="text-center text-[#4A4459] font-semibold"></div>
+                        </div>
+                        <div class="flex gap-4 items-center w-full relative">
+                            <h2 class="text-text">Vehiculo:</h2>
+                            <input id="vehiculoInput" type="text" placeholder="Escribe la placa del vehiculo..." class="w-full py-2 px-4 bg-white rounded-full focus:outline-none focus:ring-2 focus:ring-[#6750A4]">
+                            <ul id="resultsList" class="absolute top-full left-0 right-0 bg-white border border-gray-300 rounded-lg mt-1 hidden max-h-40 overflow-y-auto shadow-lg z-50">
+                            </ul>
+                            <div id="selectedClient" class="text-center text-[#4A4459] font-semibold"></div>
+                        </div>
+                        <div class="flex gap-4 items-center w-full relative">
+                            <div class="flex gap-4 items-center w-full relative">
+                                <h2 class="text-text">Tipo de orden:</h2>
+                                <input id="searchInput" type="text" placeholder="Escribe el nombre del cliente..." class="w-full py-2 px-4 bg-white rounded-full focus:outline-none focus:ring-2 focus:ring-[#6750A4]">
+                                <ul id="resultsList" class="absolute top-full left-0 right-0 bg-white border border-gray-300 rounded-lg mt-1 hidden max-h-40 overflow-y-auto shadow-lg z-50">
+                                </ul>
+                                <div id="selectedClient" class="text-center text-[#4A4459] font-semibold"></div>
+                            </div>
+                            <div class="flex gap-4 items-center w-full relative">
+                                <h2 class="text-text">Estado de Orden:</h2>
+                                <input id="searchInput" type="text" placeholder="Escribe el nombre del cliente..." class="w-full py-2 px-4 bg-white rounded-full focus:outline-none focus:ring-2 focus:ring-[#6750A4]">
+                                <ul id="resultsList" class="absolute top-full left-0 right-0 bg-white border border-gray-300 rounded-lg mt-1 hidden max-h-40 overflow-y-auto shadow-lg z-50">
+                                </ul>
+                                <div id="selectedClient" class="text-center text-[#4A4459] font-semibold"></div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-center w-full relative">
+                            <div class="flex gap-4 items-center w-full relative">
+                                <h2 class="text-text">Fecha estimada:</h2>
+                                <input id="searchInput" type="text" placeholder="Escribe el nombre del cliente..." class="w-full py-2 px-4 bg-white rounded-full focus:outline-none focus:ring-2 focus:ring-[#6750A4]">
+                                <ul id="resultsList" class="absolute top-full left-0 right-0 bg-white border border-gray-300 rounded-lg mt-1 hidden max-h-40 overflow-y-auto shadow-lg z-50">
+                                </ul>
+                                <div id="selectedClient" class="text-center text-[#4A4459] font-semibold"></div>
+                            </div>
+                            <div class="flex gap-4 items-center w-full relative">
+                                <h2 class="text-text">Monto estimado:</h2>
+                                <input id="searchInput" type="text" placeholder="Escribe el nombre del cliente..." class="w-full py-2 px-4 bg-white rounded-full focus:outline-none focus:ring-2 focus:ring-[#6750A4]">
+                                <ul id="resultsList" class="absolute top-full left-0 right-0 bg-white border border-gray-300 rounded-lg mt-1 hidden max-h-40 overflow-y-auto shadow-lg z-50">
+                                </ul>
+                                <div id="selectedClient" class="text-center text-[#4A4459] font-semibold"></div>
+                            </div>
+                        </div>
+                        <div class="gap-4 items-center w-full h-20 relative">
+                            <h2 class="text-text">Observaciones:</h2>
+                            <textarea id="observacionesInput" placeholder="Escribe las observaciones del vehículo..." class="w-full py-2 px-4 bg-white rounded-2xl resize-none focus:outline-none focus:ring-2 focus:ring-[#6750A4]"></textarea>
+                            </ul>
+                            <div id="selectedClient" class="text-center text-[#4A4459] font-semibold"></div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -56,6 +165,9 @@
     <script>
         const tabs = document.querySelectorAll('.tab-btn');
         const contents = document.querySelectorAll('.tab-content');
+        const searchInput = document.getElementById('searchInput');
+        const resultsList = document.getElementById('resultsList');
+        const selectedClient = document.getElementById('selectedClient');
         tabs.forEach(tab => {
             tab.addEventListener('click', () => {
                 tabs.forEach(t => {
@@ -71,17 +183,17 @@
         });
         async function cargarPersonas() {
             try {
-                const response = await fetch('/api/personas'); //se cambia por el api
+                const response = await fetch('/api/personal'); //se cambia por el api
                 const data = await response.json();
                 const personasContainer = document.querySelector('personas');
                 personasContainer.innerHTML = '';
                 data.forEach(persona => {
                     const fila = document.createElement('div');
-                    fila.className = 'flex justify-between items-center border-b border-gray-200 py-2 px-4 hover:bg-gray-100 rounded-lg transition';
+                    fila.className = 'flex justify-between items-center border-b border-gray-200 py-5 hover:bg-gray-100 rounded-lg transition';
                     fila.innerHTML = `
-                    <span class="font-semibold text-text">${persona.nombre}</span>
-                    <span class="text-sm text-gray-600">${persona.rol}</span>
-                    <button class="bg-buttonsbg text-white text-sm font-semibold rounded-lg px-3 py-1 hover:bg-buttonsborderhover transition">Editar</button>
+                    <span class="font-bold text-text">${personal.nombre}</span>
+                    <span class="text-sm text-gray-600">${personal.rol}</span>
+                    <button class="bg-gray-400 text-text font-semibold rounded-lg px-4 py-2 hover:bg-buttonsborderhover transition">Editar</button>
                     `;
                     personasContainer.appendChild(fila);
                 });
@@ -90,6 +202,47 @@
             }
         }
         cargarPersonas();
+        // para probar la barra
+        const clientes = [
+            { id: 1, nombre: "Juan Pérez" },
+            { id: 2, nombre: "María Gómez" },
+            { id: 3, nombre: "Carlos Ramírez" },
+            { id: 4, nombre: "Laura Torres" },
+            { id: 5, nombre: "Andrés Martínez" }
+        ];
+        searchInput.addEventListener('input', () => {
+            const query = searchInput.value.toLowerCase().trim();
+            resultsList.innerHTML = '';
+            if (query.length === 0) {
+                resultsList.classList.add('hidden');
+                return;
+            }
+            const resultados = clientes.filter(c => c.nombre.toLowerCase().includes(query));
+            if (resultados.length === 0) {
+                resultsList.innerHTML = `<li class="px-4 py-2 text-gray-500">Sin resultados</li>`;
+            } else {
+                resultados.forEach(cliente => {
+                    const li = document.createElement('li');
+                    li.textContent = cliente.nombre;
+                    li.className = 'px-4 py-2 hover:bg-[#EADDFF] cursor-pointer transition';
+                    li.addEventListener('click', () => seleccionarCliente(cliente));
+                    resultsList.appendChild(li);
+                });
+            }
+            resultsList.classList.remove('hidden');
+        });
+        function seleccionarCliente(cliente) {
+            selectedClient.textContent = `✅`;
+            selectedClient.classList.add('font-lg', 'text-[--color-text]', 'font-semibold');
+            searchInput.value = cliente.nombre;
+            resultsList.classList.add('hidden');
+        }
+        document.addEventListener('click', (e) => {
+        if (!resultsList.contains(e.target) && e.target !== searchInput) {
+            resultsList.classList.add('hidden');
+            selectedClient.textContent = `🚫`;
+        }
+        });
     </script>
 </body>
 </html>
