@@ -1,7 +1,7 @@
 const URL_API = "http://localhost:5001/api/";
 
 const getToken = () => {
-  return localStorage.getItem('token'); // nombre: 'token' (ajusta si usas otro)
+  return localStorage.getItem('token');
 };
 
 const getHeaders = () => {
@@ -25,7 +25,6 @@ const GetJson = async (categoria) => {
       return await respuesta.json();
     } else if (respuesta.status === 401) {
       console.log("No autorizado (401). Redirigir a login o pedir token.");
-      // opcional: window.location = '/login.html';
       return null;
     } else if (respuesta.status === 404) {
       console.log(`${categoria} no existe`);
