@@ -41,11 +41,16 @@
         <section id="taller" class="tab-content hidden w-full h-160 bg-white p-6 rounded-2xl rounded-tl-none shadow-md">
             <h2 class="text-xl font-bold mb-4 text-barranav">Gestión de taller</h2>
             <div class="grid grid-cols-2 gap-4">
-                <div class="grid bg-gray-200 h-138 p-4 rounded-lg"></div>
-                <div class="relarive">
-                    <div id="editOrder" class="absolute grid bg-gray-400 h-138 p-4 rounded-lg">
-                        <h1 class="font-bold">Editar Orden:</h1>
-                        <div class="grid gap-15 top-full h-full">
+                <div class="grid bg-gray-200 h-138 p-4 rounded-lg">
+                    <ordenes class=""></ordenes>
+                </div>
+                <div class="relative">
+                    <div id="editOrder" class="absolute grid bg-gray-400 h-138 p-4 rounded-lg hidden">
+                        <div class="flex justify-between items-center w-full relative mb-4">
+                            <h1 class="font-bold">Editar Orden:</h1>
+                            <button id="guardar-update" class="bg-green-400 text-text font-bold rounded-lg px-4 py-2 hover:bg-buttonsborderhover transition">Guardar</button>
+                        </div>
+                        <div class="grid gap-10 top-full h-full">
                             <div class="flex gap-4 items-center w-full relative">
                                 <h2 class="text-text">Cliente:</h2>
                                 <input id="searchInput" type="text" placeholder="Escribe el nombre del cliente..." class="w-full py-2 px-4 bg-white rounded-full focus:outline-none focus:ring-2 focus:ring-[#6750A4]">
@@ -101,8 +106,11 @@
                         </div>
                     </div>
                     <div id="generateOrder" class="absolute grid bg-gray-400 h-138 p-4 rounded-lg hidden">
-                        <h1 class="font-bold">Generar Orden:</h1>
-                        <div class="grid gap-15 top-full h-full">
+                        <div class="flex justify-between items-center w-full relative mb-4">
+                            <h1 class="font-bold">Generar Orden:</h1>
+                            <button id="guardar-new" class="bg-green-400 text-text font-bold rounded-lg px-4 py-2 hover:bg-buttonsborderhover transition">Guardar</button>
+                        </div>
+                        <div class="grid gap-10 top-full h-full">
                             <div class="flex gap-4 items-center w-full relative">
                                 <h2 class="text-text">Cliente:</h2>
                                 <input id="searchInput" type="text" placeholder="Escribe el nombre del cliente..." class="w-full py-2 px-4 bg-white rounded-full focus:outline-none focus:ring-2 focus:ring-[#6750A4]">
@@ -157,9 +165,12 @@
                             </div>
                         </div>
                     </div>
-                    <div id="seeOrder" class="absolute grid bg-gray-400 h-138 p-4 rounded-lg hidden">
-                        <h1 class="font-bold">Visualizador de Orden:</h1>
-                        <div class="grid gap-15 top-full h-full">
+                    <div id="seeOrder" class="absolute grid bg-gray-400 h-138 p-4 rounded-lg">
+                        <div class="flex justify-between items-center w-full relative mb-4">
+                            <h1 class="font-bold">Visualizador de Orden:</h1>
+                            <button id="new" class="bg-green-400 text-text font-bold rounded-lg px-4 py-2 hover:bg-buttonsborderhover transition">Nuevo</button>
+                        </div>
+                        <div class="grid gap-10 top-full h-full">
                             <div class="flex gap-4 items-center w-full relative">
                                 <h2 class="text-text">Cliente:</h2>
                                 <input id="searchInput" type="text" placeholder="Escribe el nombre del cliente..." class="cursor-not-allowed w-full py-2 px-4 bg-white rounded-full focus:outline-none focus:ring-2 focus:ring-[#6750A4]">

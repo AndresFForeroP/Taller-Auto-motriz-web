@@ -6,16 +6,21 @@ const clientes = [
     { id: 4, nombre: "Laura Torres" },
     { id: 5, nombre: "Andrés Martínez" }
 ];
+const btnsavenew = document.getElementById('guardar-new'); 
+const btnsaveupdate = document.getElementById('guardar-update'); 
+const btnnew = document.getElementById('new'); 
+
 const tabs = document.querySelectorAll('.tab-btn');
 const contents = document.querySelectorAll('.tab-content');
 const searchInput = document.getElementById('searchInput');
 const resultsList = document.getElementById('resultsList');
 const selectedClient = document.getElementById('selectedClient');
+
 tabs.forEach(tab => {
     tab.addEventListener('click', () => {
         tabs.forEach(t => {
-        t.classList.remove('bg-white', 'text-text');
-        t.classList.add('bg-buttonsbg', 'text-white');
+            t.classList.remove('bg-white', 'text-text');
+            t.classList.add('bg-buttonsbg', 'text-white');
         });
         contents.forEach(c => c.classList.add('hidden'));
         tab.classList.remove('bg-buttonsbg', 'text-white');
@@ -24,11 +29,13 @@ tabs.forEach(tab => {
         document.getElementById(contentId).classList.remove('hidden');
     });
 });
+
 async function cargarPersonas() {
     try {
         const response = await fetch('/api/personal'); //se cambia por el api
         const data = await response.json();
         const personasContainer = document.querySelector('personas');
+        const ordenes = document.querySelector('ordenes');
         personasContainer.innerHTML = '';
         data.forEach(persona => {
             const fila = document.createElement('div');
