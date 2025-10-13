@@ -37,7 +37,18 @@ document.querySelector('button[type="submit"]').addEventListener('click', async 
       timer: 2000,
       timerProgressBar: true,
       didClose: () => {
-        window.location.href = './inicio-admin.html';
+        const userRole = localStorage.getItem('userRole');
+
+        switch(userRole) {
+          case 'admin':
+            window.location.href = './inicio-admin.html';
+            break;
+          case 'mecanico':
+          case 'recepcionista':
+          case 'usuario': 
+          default:
+            console.log('Rol no reconocido');
+        }
       }
     });
     
