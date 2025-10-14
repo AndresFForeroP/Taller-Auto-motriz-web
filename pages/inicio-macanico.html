@@ -5,10 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MotorTrack - Panel de Administración</title>
   <link href="../src/style.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body class="bg-pink min-h-screen flex flex-col items-center p-6">
+  
+  <table id="tablaOrdenes" class="min-w-full bg-white rounded-lg">
+  <thead> ... </thead>
+  <tbody></tbody>
+</table>
+
   <div class="w-full">
-    <!-- Botones de pestañas -->
     <div class="flex flex-wrap gap-3">
       <button data-tab="usuarios" class="tab-btn px-6 py-2 rounded-t-full font-semibold bg-white text-text hover:bg-buttonsborderhover hover:text-white transition">
         Gestión de usuarios
@@ -21,7 +27,6 @@
       </button>
     </div>
 
-    <!-- Sección de usuarios -->
     <section id="usuarios" class="tab-content block w-full h-160 bg-white p-6 rounded-2xl rounded-tl-none shadow-md">
       <h2 class="text-xl font-bold text-barranav">Gestión de usuarios</h2>
       <div class="flex items-center bg-white w-full gap-2">
@@ -38,15 +43,12 @@
       <personas></personas>
     </section>
 
-    <!-- Sección de taller (Gestión de órdenes + Formularios) -->
     <section id="taller" class="tab-content hidden w-full bg-white p-6 rounded-2xl rounded-tl-none shadow-md">
       <h2 class="text-xl font-bold mb-4 text-barranav">Gestión de taller</h2>
 
-      <!-- Apartado de Órdenes -->
       <div id="ordenes" class="block w-full bg-white p-4 rounded-2xl shadow-md mb-6">
         <h3 class="text-lg font-bold mb-4 text-barranav">Gestión de órdenes</h3>
 
-        <!-- Barra de búsqueda -->
         <div class="flex items-center bg-white w-full gap-2 mb-6">
           <div class="shadow-md flex items-center w-full rounded-lg">
             <input type="text" placeholder="Buscar orden..." class="font-semibold px-4 py-2 text-gray-700 w-full focus:outline-none"/>
@@ -59,7 +61,6 @@
           </button>
         </div>
 
-        <!-- Tabla de órdenes -->
         <div class="overflow-x-auto rounded-lg shadow-md">
           <table class="min-w-full bg-white rounded-lg">
             <thead class="bg-[#f4f0ff] text-barranav">
@@ -92,14 +93,12 @@
         </div>
       </div>
 
-      <!-- Formulario oculto de creación/edición -->
       <div id="generateOrder" class="hidden absolute grid bg-gray-400 h-138 p-4 rounded-lg">
         <h1 class="font-bold">Generar Orden:</h1>
         <p class="text-text">Aquí irán los campos que ya tienes definidos para crear una nueva orden.</p>
       </div>
     </section>
 
-    <!-- Sección de repuestos -->
     <section id="repuestos" class="tab-content hidden w-full h-160 bg-white p-6 rounded-2xl rounded-tl-none shadow-md">
       <h2 class="text-xl font-bold mb-4 text-barranav">Administración de repuestos</h2>
       <p class="text-text">Aquí se administran inventarios, precios y reposiciones.</p>
@@ -108,37 +107,9 @@
 
   <script src="../src/inicio-admin.js"></script>
 
-  <script>
-    // Script para cambiar estado dinámicamente
-    document.querySelectorAll('.btn-estado').forEach(boton => {
-      boton.addEventListener('click', (e) => {
-        const fila = e.target.closest('tr');
-        const estadoSpan = fila.querySelector('.estado');
-        const nuevoEstado = e.target.dataset.estado;
+ <script src="../src/inicio-mecanico.js"></script>
+ 
 
-        estadoSpan.textContent = nuevoEstado;
-        estadoSpan.className = 'estado px-3 py-1 rounded-full text-white text-sm font-semibold';
 
-        switch (nuevoEstado) {
-          case 'Realizado':
-            estadoSpan.classList.add('bg-green-500');
-            break;
-          case 'Pendiente':
-            estadoSpan.classList.add('bg-yellow-400');
-            break;
-          case 'En proceso':
-            estadoSpan.classList.add('bg-blue-400');
-            break;
-        }
-      });
-    });
-
-    // Mostrar formulario de nueva orden
-    const btnNuevaOrden = document.getElementById('btnNuevaOrden');
-    const generateOrder = document.getElementById('generateOrder');
-    btnNuevaOrden.addEventListener('click', () => {
-      generateOrder.classList.toggle('hidden');
-    });
-  </script>
 </body>
 </html>

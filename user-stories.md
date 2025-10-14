@@ -25,3 +25,5 @@ Módulo: Inicializacion Proyecto
         --##HU10## : Se agrego componente de la barra, se agregaron las funciones Json
 
         --##HU11## : Se agrego el apartado de gestion de mecanico, donde se pondrá los estados del cliente y del vehiculo.
+
+        --##HU12## : Se termino de implementar la pagina de gestion de mecanicocon nuevas implementaciones con el sweetalert.
