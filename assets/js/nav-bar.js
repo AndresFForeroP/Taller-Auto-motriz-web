@@ -48,9 +48,9 @@ export class Navbar extends HTMLElement {
                         <button class="md:hidden block text-2xl">☰</button>
                         <ul id="menu" class="hidden flex-col space-y-3 absolute top-17 left-5/8 p-6 m-1.5 w-auto bg-purple-800
                         md:flex md:flex-row md:space-x-2 md:space-y-0 md:static md:bg-transparent md:w-auto md:p-0 md:m-0 md:mr-10">
-                        <li><a href="#" class="text-black mb:text-gray-200 pr-10 font-slab text-3xl hover:text-4xl duration-200 ease-in hover:text-black active:text-orange-300 active:bg-gray-500 active:rounded-full active:p-2">INICIO</a></li>
+                        <li><a href="/" class="text-black mb:text-gray-200 pr-10 font-slab text-3xl hover:text-4xl duration-200 ease-in hover:text-black active:text-orange-300 active:bg-gray-500 active:rounded-full active:p-2">INICIO</a></li>
                         <li><a href="#" class="text-black mb:text-gray-200 mb:pl-10 pr-10 font-slab text-3xl hover:text-4xl duration-200 ease-in hover:text-black active:text-orange-300 active:bg-gray-500 active:rounded-full active:p-2">SERVICIOS</a></li>
-                        <li><a href="#" class="text-black mb:text-gray-200 mb:pl-10 pr-10 font-slab text-3xl hover:text-4xl duration-200 ease-in hover:text-black active:text-orange-300 active:bg-gray-500 active:rounded-full active:p-2">LOGIN</a></li>
+                        <li><a href="/pages/login.html" class="text-black mb:text-gray-200 mb:pl-10 pr-10 font-slab text-3xl hover:text-4xl duration-200 ease-in hover:text-black active:text-orange-300 active:bg-gray-500 active:rounded-full active:p-2">LOGIN</a></li>
                         </ul>
                     </nav>
                 `;
